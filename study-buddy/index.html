@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 学习搭子 · 复习日历</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app-state.js"></script>
+  <script defer src="./home.js"></script>
+  <script defer src="./quiz.js"></script>
+  <script defer src="./focus.js"></script>
+  <script defer src="./calendar.js"></script>
+  <script defer src="./plan.js"></script>
+  <script defer src="./organize.js"></script>
+  <script defer src="./alpha.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="frame bar">
+      <a class="brand" href="#plan"><span aria-hidden="true">学</span> AI 学习搭子</a>
+      <nav aria-label="学习工作区">
+        <a href="#plan">复习日历</a><a href="#organize">整理讲义</a><a href="#home">今日任务</a><a href="#quiz">自测</a><a href="#focus">专注</a>
+      </nav>
+      <a class="link" href="http://127.0.0.1:8502/" target="_blank" rel="noopener">打开 Open Notebook</a>
+    </div>
+  </header>
+  <main class="frame">
+    <section id="plan" data-panel>
+      <header class="section-head">
+        <div><p class="meta" id="plan-mode"></p><h1>复习日历</h1><p>用讲义和错题安排复习。时间不够时，看看今天还能完成哪一段。</p></div>
+        <button id="demo" class="secondary" type="button">载入 10 分钟演示</button>
+      </header>
+      <div id="flash" class="notice" role="status" hidden></div>
+      <div class="layout">
+        <div class="column">
+          <section class="card">
+            <h2>考试和空闲时间</h2>
+            <form id="plan-form" class="form-grid">
+              <label>课程<input id="subject" maxlength="64" required></label>
+              <label>考试日期<input id="exam" type="date" required></label>
+              <label>每天从<input id="start" type="time" required></label>
+              <label>每天到<input id="end" type="time" required></label>
+              <button type="submit">生成复习计划</button>
+            </form>
+            <p id="unscheduled" class="warn" hidden></p>
+          </section>
+          <section class="card">
+            <h2>固定活动</h2>
+            <form id="import-form">
+              <label>导入日历或课表<input id="calendar-file" type="file" accept=".ics,.csv" required></label>
+              <label>CSV 对应周的周一<input id="monday" type="date"></label>
+              <button class="secondary" type="submit">导入活动</button>
+              <a class="link inline-link" href="./demo/conflict.ics" download>下载演示日历</a>
+            </form>
+            <ul id="events" class="items"></ul>
+          </section>
+        </div>
+        <section class="card schedule">
+          <header class="split-head"><div><h2>这周怎么学</h2><p id="week-label" class="meta"></p></div><div class="group"><button id="prev-week" class="secondary" aria-label="上周">上周</button><button id="next-week" class="secondary" aria-label="下周">下周</button></div></header>
+          <div id="conflicts" class="notice warn" role="status" hidden></div>
+          <div id="week" class="week"></div>
+        </section>
+      </div>
+    </section>
+    <section id="organize" data-panel hidden>
+      <header class="section-head"><div><h1>整理讲义</h1><p>选择 Open Notebook 里的资料。DeepSeek 提炼要点后，每条引文都与原文核对。</p></div></header>
+      <section class="card">
+        <form id="organize-form" class="form-grid">
+          <label>笔记本<select id="notebook" required></select></label>
+          <label>资料<select id="source" required></select></label>
+          <button id="extract" type="submit" disabled>生成复习提纲</button>
+          <button id="refresh-source" type="button" class="secondary">刷新资料</button>
+        </form>
+        <p id="source-message" role="status" class="meta"></p>
+      </section>
+      <div id="points" class="point-list"></div>
+    </section>
+    <section id="home" data-panel hidden><h1>今日任务</h1><div data-buddy-home></div></section>
+    <section id="quiz" data-panel hidden><h1>自测</h1><div data-buddy-quiz></div></section>
+    <section id="focus" data-panel hidden><h1>专注</h1><div data-buddy-focus></div></section>
+  </main>
+  <dialog id="split-dialog" aria-labelledby="split-title">
+    <h2 id="split-title">我只剩 10 分钟</h2>
+    <p id="split-reason"></p>
+    <ul id="split-suggestions" class="items"></ul>
+    <div class="group"><button id="split-cancel" type="button" class="secondary">取消</button><button id="split-confirm" type="button">确认更新日历</button></div>
+  </dialog>
+</body>
+</html>

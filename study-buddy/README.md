@@ -12,13 +12,25 @@
 pwsh -NoProfile -File ./study-buddy/Start-OpenNotebook.ps1
 ```
 
-首次启动安装锁定的 Python 和前端依赖。更新依赖后加 `-Install`。使用便携工具时，通过 `-UvPath`、`-NodePath`、`-SurrealPath` 提供各自的可执行文件路径。等待终端显示网站地址，打开浏览器。保留该终端用于查看日志，按 Ctrl+C 停止这次启动的服务。
+首次启动安装锁定的 Python 和前端依赖。更新依赖后加 `-Install`。使用便携工具时，通过 `-UvPath`、`-NodePath`、`-SurrealPath` 提供各自的可执行文件路径。等待终端显示网站地址，打开浏览器。启动器会显示服务日志目录，按 Ctrl+C 停止这次启动的服务。
+
+如果 Windows 应用控制策略拦截 uv 下载的 Python，可使用 [Python 官方 Windows 3.12 安装包](https://www.python.org/downloads/release/python-31210/) 并通过 `-PythonPath` 提供其 `python.exe` 的绝对路径。
 
 | 地址 | 用途 |
 | --- | --- |
 | `http://127.0.0.1:8502/` | 笔记本网页 |
 | `http://127.0.0.1:5055/health` | 后端健康检查 |
 | `http://127.0.0.1:5055/docs` | 实时 API 文档 |
+
+## Ubuntu 或 Windows 上的 WSL2
+
+如果 Windows 的应用控制策略拦截 Python 扩展，可在 Ubuntu 24.04（包括 WSL2）启动同一基座。把仓库克隆到 Ubuntu 的主目录，准备 Node.js 22（含 npm）、uv、SurrealDB 2.x 和 curl，在仓库根目录执行：
+
+```bash
+bash study-buddy/start-open-notebook.sh
+```
+
+Ubuntu 先用终端访问 `http://127.0.0.1:8502/` 验证启动。在配置了默认 localhost 转发的 WSL2 上，Windows 浏览器也可以访问这个地址。Linux 数据和日志默认位于 `~/.local/share/study-buddy-11.28/`，可通过 `BUDDY_DATA_DIR` 指定目录。两种运行环境分别保存复习资料和模型设置。
 
 ## 模型和验收
 

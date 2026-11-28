@@ -1,10 +1,19 @@
 /* ============================================================
- * 临时状态层（乙线本地预览用）
- * 甲接管后请用 app-state.js 替换本文件，接口保持一致：
- *   AppState.get()            读取快照（返回副本，不要原地改）
+ * 学习搭子 · 全局状态层（乙线转正版，2026-11-28）
+ * 由乙维护；甲按本结构只读对接，改字段需先在共享 Issue 确认
+ *
+ * 接口：
+ *   AppState.get()            读取快照（副本，不要原地改）
  *   AppState.update(fn)       以最新状态为基准修改后落盘并通知
- *   AppState.subscribe(cb)    订阅变更，cb(snapshot)
- * 共享字段严格按简报：knowledge_points / 今日任务 / 薄弱清单 / 专注记录
+ *   AppState.subscribe(cb)    订阅变更
+ *   AppState.resetDemo()      重置演示数据（联调/彩排用）
+ *
+ * 字段只用简报定版结构：
+ *   points         knowledge_points：[{name, points[], source:{quote, page}}]
+ *   tasks          今日任务：[{date, items:[{knowledge_point, task, done}]}]
+ *   weak           薄弱清单：[{knowledge_point, status, wrong_count}]
+ *   focus_records  专注记录：[{date, minutes, knowledge_point}]
+ * 另含演示所需的 demoDate / exam（页面倒计时与日期展示）
  * ============================================================ */
 (function (global) {
   const STORAGE_KEY = "buddy_app_state_v1";

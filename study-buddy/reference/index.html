@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 学习搭子 · 首页</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">学</span> AI 学习搭子</a>
+  <nav class="nav">
+    <a class="nav-item is-active" href="index.html">首页</a>
+    <a class="nav-item" href="organize.html">整理</a>
+    <a class="nav-item" href="plan.html">计划</a>
+    <a class="nav-item" href="quiz.html">自测</a>
+    <a class="nav-item" href="focus.html">专注</a>
+  </nav>
+  <div class="user">林同学 · 大二</div>
+</header>
+
+<main class="page">
+
+  <div class="countdown">
+    <div class="countdown-left">
+      <div class="countdown-num">7<small>天</small></div>
+      <div class="countdown-text">
+        <b>距《数据结构》期末考试</b>
+        <p>考试日期 2026-12-05</p>
+      </div>
+    </div>
+    <div class="countdown-mid">已进入「基础回扫」阶段，薄弱知识点排在前面</div>
+    <div class="countdown-side">
+      今日任务<br><span class="big">3 项 · 约 30 分钟</span>
+    </div>
+  </div>
+
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">今天，只做这三件事</h1>
+      <p class="page-sub">2026 年 11 月 28 日 周六 · 按计划倒排，勾掉就算完成，状态自动保存</p>
+    </div>
+    <a class="btn btn-primary" href="focus.html">开始专注</a>
+  </div>
+
+  <div class="grid-main">
+
+    <!-- 今日任务卡 -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">今日任务卡 <span class="chip chip-primary">11-28</span></h2>
+        <span class="card-sub">已完成 1 / 3</span>
+      </div>
+
+      <div class="task-list">
+        <div class="task-item">
+          <span class="check"></span>
+          <div class="task-body">
+            <div class="task-name">二叉树的遍历</div>
+            <div class="task-desc">复习前序 / 中序 / 后序的推导，并完成 3 道自测</div>
+            <div class="task-meta">
+              <span class="chip chip-warn chip-dot">薄弱优先</span>
+              <span class="chip">约 25 分钟</span>
+              <span class="chip">第 1 / 6 个知识点</span>
+            </div>
+          </div>
+          <a class="btn btn-sm" href="quiz.html">去自测</a>
+        </div>
+
+        <div class="task-item">
+          <span class="check"></span>
+          <div class="task-body">
+            <div class="task-name">死锁的四个必要条件</div>
+            <div class="task-desc">复习四个条件与打破方式，完成模拟卷 1 份</div>
+            <div class="task-meta">
+              <span class="chip chip-danger chip-dot">待攻克</span>
+              <span class="chip">约 20 分钟</span>
+              <span class="chip">第 2 / 6 个知识点</span>
+            </div>
+          </div>
+          <a class="btn btn-sm" href="quiz.html">去自测</a>
+        </div>
+
+        <div class="task-item is-done">
+          <span class="check">✓</span>
+          <div class="task-body">
+            <div class="task-name">页面置换算法</div>
+            <div class="task-desc">FIFO / LRU 手算对比，已复习并自测通过</div>
+            <div class="task-meta">
+              <span class="chip chip-ok chip-dot">已完成</span>
+              <span class="chip">用时 18 分钟</span>
+            </div>
+          </div>
+          <a class="btn btn-sm" href="quiz.html">回顾</a>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <p class="hint">勾选后写入本地记录；错题会在自测页回流成薄弱知识点，明天的任务卡自动调序。</p>
+    </section>
+
+    <!-- 右侧信息 -->
+    <div class="stack">
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">薄弱提醒</h2>
+          <span class="chip chip-danger">3 个待攻克</span>
+        </div>
+        <div class="stat-row">
+          <div>
+            <div class="stat-num" style="color:var(--danger)">3</div>
+            <div class="stat-label">待攻克知识点</div>
+          </div>
+          <div>
+            <div class="stat-num" style="color:var(--ok)">4</div>
+            <div class="stat-label">已攻克</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="chip-row">
+          <span class="chip chip-danger">死锁的四个必要条件 · 错 1 次</span>
+          <span class="chip chip-danger">页面置换算法 · 错 2 次</span>
+          <span class="chip chip-danger">图的拓扑排序 · 错 1 次</span>
+        </div>
+        <div style="margin-top:14px">
+          <a class="btn btn-block" href="quiz.html">查看薄弱清单</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">今日专注</h2>
+          <a class="btn btn-sm btn-ghost" href="focus.html">去专注</a>
+        </div>
+        <div class="stat-row">
+          <div>
+            <div class="stat-num">50<span style="font-size:15px;font-weight:600;color:var(--muted)"> 分钟</span></div>
+            <div class="stat-label">累计专注 · 2 段</div>
+          </div>
+          <div>
+            <div class="stat-num">6</div>
+            <div class="stat-label">连续学习天数</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="log-item">
+          <span class="log-dot"></span>
+          <div class="log-main">页面置换算法</div>
+          <span class="log-time">09:20</span>
+          <span class="log-min">25 分钟</span>
+        </div>
+        <div class="log-item">
+          <span class="log-dot"></span>
+          <div class="log-main">二叉树的遍历</div>
+          <span class="log-time">10:15</span>
+          <span class="log-min">25 分钟</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="loop" style="margin-top:18px">
+    <span class="loop-step"><b>整理</b> 笔记变要点</span>
+    <span class="loop-arrow">→</span>
+    <span class="loop-step"><b>计划</b> 按考试倒排</span>
+    <span class="loop-arrow">→</span>
+    <span class="loop-step"><b>执行</b> 今日任务卡</span>
+    <span class="loop-arrow">→</span>
+    <span class="loop-step"><b>自测</b> 错题回流</span>
+    <span class="loop-arrow">→</span>
+    <span class="loop-step"><b>攻克</b> 举一反三后降权</span>
+  </div>
+
+  <p class="foot-note">AI 学习搭子 · 闭环演示版本 · 所有状态保存在本地</p>
+</main>
+
+</body>
+</html>

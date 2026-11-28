@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 学习搭子 · 计划</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">学</span> AI 学习搭子</a>
+  <nav class="nav">
+    <a class="nav-item" href="index.html">首页</a>
+    <a class="nav-item" href="organize.html">整理</a>
+    <a class="nav-item is-active" href="plan.html">计划</a>
+    <a class="nav-item" href="quiz.html">自测</a>
+    <a class="nav-item" href="focus.html">专注</a>
+  </nav>
+  <div class="user">林同学 · 大二</div>
+</header>
+
+<main class="page">
+
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">从考试日期倒排，今晚复习什么</h1>
+      <p class="page-sub">考试日期 + 日历安排 → 阶段计划；薄弱知识点自动加权提前</p>
+    </div>
+    <span class="chip chip-primary">共 6 个知识点</span>
+  </div>
+
+  <!-- 冲突提醒 -->
+  <div class="alert">
+    <span class="alert-icon">⚠</span>
+    <div class="alert-body">
+      <b>11-30 有 1 处冲突：</b>「部门例会」19:00–21:00 与当晚复习时段重叠，撞上了「死锁的四个必要条件」。
+      建议把该知识点提前到 <b>11-29 晚上</b>，或把例会当天的复习量减半。
+    </div>
+    <button class="btn btn-sm">按建议调整</button>
+  </div>
+
+  <div class="grid-main grid-main-rev">
+
+    <!-- 左侧设置 -->
+    <div class="stack">
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">考试信息</h2>
+          <span class="chip chip-warn chip-dot">剩 7 天</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="exam-name">考试科目</label>
+            <input class="input" id="exam-name" type="text" value="数据结构">
+          </div>
+          <div class="field">
+            <label for="exam-date">考试日期</label>
+            <input class="input" id="exam-date" type="date" value="2026-12-05">
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="card-head" style="margin-bottom:10px">
+          <h3 class="card-title" style="font-size:14px">日历导入</h3>
+          <span class="card-sub">已导入 12 个日程</span>
+        </div>
+        <div class="chip-row" style="margin-bottom:12px">
+          <span class="chip">课程表 · 8</span>
+          <span class="chip">二课活动 · 2</span>
+          <span class="chip">部门例会 · 1</span>
+          <span class="chip">其他 · 1</span>
+        </div>
+        <button class="btn btn-block">导入 .ics 日历文件</button>
+
+        <div class="divider"></div>
+
+        <div class="card-head" style="margin-bottom:0">
+          <div>
+            <div class="task-name">薄弱知识点优先</div>
+            <div class="task-desc">薄弱清单里的知识点排到前面，复习时长大 1.5 倍</div>
+          </div>
+          <span class="chip chip-ok chip-dot">已开启</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">计划如何更新</h2>
+        </div>
+        <p class="hint" style="font-size:13px;line-height:1.8">
+          自测答错 → 知识点进薄弱清单 → 计划里加重权重并前移；举一反三 3 题全对 → 标记已攻克 → 权重回落。
+          这是和「生成一次就结束」的工具最大的区别。
+        </p>
+      </section>
+
+    </div>
+
+    <!-- 右侧阶段计划 -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">阶段复习计划</h2>
+        <span class="card-sub">按 2026-12-05 倒排</span>
+      </div>
+
+      <div class="stage-list">
+        <div class="stage is-now">
+          <div class="stage-top">
+            <span class="stage-name">阶段一 · 基础回扫</span>
+            <span class="chip chip-primary chip-dot">进行中</span>
+            <span class="stage-range">11-28 ~ 11-30 · 剩 3 天</span>
+          </div>
+          <div class="chip-row">
+            <span class="chip chip-danger">死锁的四个必要条件 · 薄弱 ×1.5</span>
+            <span class="chip chip-danger">页面置换算法 · 薄弱 ×1.5</span>
+            <span class="chip">进程与线程</span>
+            <span class="chip">二叉树的遍历</span>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="stage-top">
+            <span class="stage-name">阶段二 · 强化练习</span>
+            <span class="stage-range">12-01 ~ 12-03 · 3 天</span>
+          </div>
+          <div class="chip-row">
+            <span class="chip">图的拓扑排序</span>
+            <span class="chip">快速排序的分区</span>
+            <span class="chip">哈希冲突处理</span>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="stage-top">
+            <span class="stage-name">阶段三 · 冲刺模拟</span>
+            <span class="stage-range">12-04 ~ 12-05 · 2 天</span>
+          </div>
+          <div class="chip-row">
+            <span class="chip">全知识点模拟卷 ×2</span>
+            <span class="chip">错题二刷</span>
+            <span class="chip">考前速记卡</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div style="display:flex;gap:8px">
+        <a class="btn btn-block" href="index.html">生成今日任务卡</a>
+        <a class="btn btn-block" href="quiz.html">先去自测</a>
+      </div>
+    </section>
+
+  </div>
+
+  <p class="foot-note">AI 学习搭子 · 计划页 · 冲突来自导入日历与复习时段的重叠检测</p>
+</main>
+
+</body>
+</html>

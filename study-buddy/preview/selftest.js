@@ -117,7 +117,7 @@
     await sleep(200);
     click($("[data-variant]"));
     await sleep(250);
-    answerAll({ 0: "-7", 1: "A", 2: "-6" });
+    answerAll({ 0: "6", 1: "A", 2: "-3" }); // 第 2 题错误，答对 2 / 3
     click($('[data-action="submit-variant"]'));
     await sleep(250);
     assert("举一反三 2/3 仍待攻克", weakOf(POINT).status === "待攻克", weakOf(POINT).status);
@@ -125,7 +125,7 @@
 
     click($('[data-action="retry-variant"]'));
     await sleep(250);
-    answerAll({ 0: "-7", 1: "B", 2: "-6" });
+    answerAll({ 0: "6", 1: "B", 2: "-3" });
     click($('[data-action="submit-variant"]'));
     await sleep(250);
     assert("举一反三 3/3 标记已攻克", weakOf(POINT).status === "已攻克", weakOf(POINT).status);

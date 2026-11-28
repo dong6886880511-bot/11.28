@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 学习搭子 · 自测</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">学</span> AI 学习搭子</a>
+  <nav class="nav">
+    <a class="nav-item" href="index.html">首页</a>
+    <a class="nav-item" href="organize.html">整理</a>
+    <a class="nav-item" href="plan.html">计划</a>
+    <a class="nav-item is-active" href="quiz.html">自测</a>
+    <a class="nav-item" href="focus.html">专注</a>
+  </nav>
+  <div class="user">林同学 · 大二</div>
+</header>
+
+<main class="page">
+
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">做题，才知道哪里没学会</h1>
+      <p class="page-sub">答错自动进薄弱清单，举一反三 3 题全对就标记已攻克</p>
+    </div>
+    <span class="chip chip-danger">待攻克 3 个</span>
+  </div>
+
+  <div class="grid-main">
+
+    <!-- 模拟卷 -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">模拟卷 <span class="chip chip-primary">第 1 / 5 题</span></h2>
+        <span class="card-sub">知识点：页面置换算法</span>
+      </div>
+
+      <div class="quiz-card">
+        <div class="chip-row">
+          <span class="chip">页面置换算法</span>
+          <span class="chip">单选</span>
+        </div>
+        <p class="quiz-stem">
+          某进程的页面访问序列为 1, 2, 3, 4, 1, 2, 5, 1, 2, 3，物理块数为 3。
+          采用 FIFO 置换算法时，缺页次数是多少？
+        </p>
+
+        <div class="options">
+          <div class="option"><span class="option-key">A</span><span>6 次</span></div>
+          <div class="option is-wrong"><span class="option-key">B</span><span>7 次（你的选择）</span></div>
+          <div class="option is-right"><span class="option-key">C</span><span>9 次（正确答案）</span></div>
+          <div class="option"><span class="option-key">D</span><span>10 次</span></div>
+        </div>
+
+        <div class="answer-box">
+          <b>正确答案：C。</b>解析：手算 FIFO 每次淘汰最早进入的页面，前 3 次必缺，之后按队列顺序替换，共缺页 9 次。
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="chip chip-danger chip-dot">已回流：页面置换算法 · 待攻克 · 错 2 次</span>
+            <button class="btn btn-sm">下一题</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 薄弱清单 -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">薄弱清单</h2>
+        <span class="card-sub">按错误次数排序</span>
+      </div>
+
+      <div class="weak-item">
+        <div class="weak-main">
+          <div class="weak-name">页面置换算法</div>
+          <div class="weak-meta">错 2 次 · 最近 11-28</div>
+        </div>
+        <span class="chip chip-danger chip-dot">待攻克</span>
+      </div>
+
+      <div class="weak-item">
+        <div class="weak-main">
+          <div class="weak-name">死锁的四个必要条件</div>
+          <div class="weak-meta">错 1 次 · 最近 11-28</div>
+        </div>
+        <span class="chip chip-danger chip-dot">待攻克</span>
+      </div>
+
+      <div class="weak-item">
+        <div class="weak-main">
+          <div class="weak-name">图的拓扑排序</div>
+          <div class="weak-meta">错 1 次 · 最近 11-27</div>
+        </div>
+        <span class="chip chip-danger chip-dot">待攻克</span>
+      </div>
+
+      <div class="weak-item is-ok">
+        <div class="weak-main">
+          <div class="weak-name">二叉树的遍历</div>
+          <div class="weak-meta">累计错 3 次 · 举一反三已通过</div>
+        </div>
+        <span class="chip chip-ok chip-dot">已攻克</span>
+      </div>
+
+      <div class="divider"></div>
+      <div class="card-head" style="margin-bottom:8px">
+        <span class="card-sub">本周攻克进度</span>
+        <span class="card-sub">4 / 7</span>
+      </div>
+      <div style="height:8px;border-radius:99px;background:#eef1f8;overflow:hidden">
+        <div style="width:57%;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ok),#5bd18b)"></div>
+      </div>
+      <p class="hint" style="margin-top:10px">已攻克的知识点会在计划页降低权重，把时间让给还没掌握的部分。</p>
+    </section>
+
+  </div>
+
+  <!-- 举一反三 -->
+  <section class="card" style="margin-top:18px">
+    <div class="card-head">
+      <h2 class="card-title">举一反三 <span class="chip chip-accent">页面置换算法</span></h2>
+      <span class="card-sub">3 题全对 → 标记已攻克</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="quiz-card variant-card">
+        <div class="chip-row"><span class="chip chip-primary">第 1 题 · 巩固</span></div>
+        <p class="quiz-stem">
+          物理块数为 4，页面访问序列为 2, 3, 2, 1, 5, 2, 4，采用 FIFO 的缺页次数是多少？
+        </p>
+        <div class="answer-box">
+          <b>答案：6 次。</b>解析：前 4 次访问必然缺页，之后按进入顺序淘汰，共缺 6 次。
+        </div>
+      </div>
+
+      <div class="quiz-card variant-card">
+        <div class="chip-row"><span class="chip chip-primary">第 2 题 · 变式</span></div>
+        <p class="quiz-stem">
+          同一访问序列改用 LRU，缺页次数与 FIFO 相比差几次？为什么？
+        </p>
+        <div class="answer-box">
+          <b>答案：少 1 次。</b>解析：LRU 淘汰最久未使用页，避免 FIFO 误淘汰热点页。
+        </div>
+      </div>
+
+      <div class="quiz-card variant-card">
+        <div class="chip-row"><span class="chip chip-primary">第 3 题 · 进阶</span></div>
+        <p class="quiz-stem">
+          Clock 算法在什么情况下会退化成 FIFO？实际系统中如何缓解？
+        </p>
+        <div class="answer-box">
+          <b>答案：访问位全为 1 时。</b>解析：指针会连续跳过并清零，等价于 FIFO，可定期清零访问位缓解。
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <p class="hint">题目要求：不得与原题重复，不得只改数字；每题必须给答案和一句话解析。全部答对后，该知识点在计划页自动降权。</p>
+  </section>
+
+  <p class="foot-note">AI 学习搭子 · 自测页 · 错题回流是闭环的关键一环</p>
+</main>
+
+</body>
+</html>

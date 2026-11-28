@@ -22,6 +22,16 @@ pwsh -NoProfile -File ./study-buddy/Start-OpenNotebook.ps1
 | `http://127.0.0.1:5055/health` | 后端健康检查 |
 | `http://127.0.0.1:5055/docs` | 实时 API 文档 |
 
+## Ubuntu 或 Windows 上的 WSL2
+
+如果 Windows 的应用控制策略拦截 Python 扩展，可在 Ubuntu 24.04（包括 WSL2）启动同一基座。把仓库克隆到 Ubuntu 的主目录，准备 Node.js 22（含 npm）、uv、SurrealDB 2.x 和 curl，在仓库根目录执行：
+
+```bash
+bash study-buddy/start-open-notebook.sh
+```
+
+Ubuntu 先用终端访问 `http://127.0.0.1:8502/` 验证启动。在配置了默认 localhost 转发的 WSL2 上，Windows 浏览器也可以访问这个地址。Linux 数据和日志默认位于 `~/.local/share/study-buddy-11.28/`，可通过 `BUDDY_DATA_DIR` 指定目录。两种运行环境分别保存复习资料和模型设置。
+
 ## 模型和验收
 
 打开网页的 **Manage → Models**。在 DeepSeek 配置中填写你的 API Key，测试并设为默认 **Chat Model**。想使用语义检索时，可以在同一页给 **Embedding Model** 配 Ollama 本地向量模型。这样生成任务继续由 DeepSeek 处理。上传一份线代讲义后，检查资料完成解析，并用讲义问一个有明确答案的问题。 [上游模型配置](https://github.com/lfnovo/open-notebook/blob/main/docs/4-AI-PROVIDERS/index.md)

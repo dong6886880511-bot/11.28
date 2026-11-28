@@ -128,9 +128,11 @@
       // 甲线页面初始化时会带着空排程广播一次，不覆盖已有任务
       if (detail.tasks.length === 0 && (draft.tasks || []).length > 0) return;
       const doneMap = new Map();
+      // 同一天可能有同知识点的多项任务，用「日期＋知识点＋任务文案」区分
+      const taskKey = (date, item) => date + "|" + item.knowledge_point + "|" + item.task;
       (draft.tasks || []).forEach((day) => {
         (day.items || []).forEach((item) => {
-          doneMap.set(day.date + "|" + item.knowledge_point, !!item.done);
+          doneMap.set(taskKey(day.date, item), !!item.done);
         });
       });
       draft.tasks = detail.tasks.map((day) => ({
@@ -139,7 +141,7 @@
           knowledge_point: item.knowledge_point,
           task: item.task,
           // 本机已勾选的不被再次同步覆盖
-          done: doneMap.get(day.date + "|" + item.knowledge_point) || !!item.done,
+          done: doneMap.get(taskKey(day.date, item)) || !!item.done,
         })),
       }));
       if (detail.exam && detail.exam.date) {

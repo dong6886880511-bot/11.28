@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习搭子 · 乙线预览（演示样例）</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+
+<header class="pv-top">
+  <div class="pv-brand"><span>学</span> AI 学习搭子</div>
+  <nav class="pv-nav">
+    <button class="is-active" data-page="home">首页</button>
+    <button data-page="quiz">自测</button>
+    <button data-page="focus">专注</button>
+  </nav>
+  <div class="pv-meta">
+    <span class="sb-chip sb-chip-primary">演示日期 2026-12-01</span>
+    <span class="sb-chip">数据：演示样例</span>
+    <button class="sb-btn sb-btn-sm" data-reset>重置演示数据</button>
+  </div>
+</header>
+
+<main class="pv-wrap">
+
+  <div class="pv-note" data-plan-note>
+    <b>甲负责的计划模块（此处为占位）：</b>
+    已导入 12-01 19:00–19:20「部门例会」，与原本 19:00–19:30 的复习冲突 → 今晚只剩 10 分钟阅读，练习顺延到 12-02 20 分钟。
+    <span data-reschedule-result></span>
+  </div>
+
+  <section class="pv-page is-active" data-page-panel="home">
+    <div data-buddy-home></div>
+  </section>
+
+  <section class="pv-page" data-page-panel="quiz">
+    <div data-buddy-quiz></div>
+  </section>
+
+  <section class="pv-page" data-page-panel="focus">
+    <div data-buddy-focus></div>
+  </section>
+
+  <p class="sb-hint" style="text-align:center;margin-top:26px">
+    乙线预览：home.js / quiz.js / focus.js 挂载在 data-buddy-* 容器上；正式页面由甲的骨架提供。
+  </p>
+</main>
+
+<script src="state-mock.js"></script>
+<script src="../home.js"></script>
+<script src="../quiz.js"></script>
+<script src="../focus.js"></script>
+<script src="preview-boot.js"></script>
+
+</body>
+</html>
+

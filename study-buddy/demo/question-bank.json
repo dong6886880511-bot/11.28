@@ -1,0 +1,91 @@
+{
+  "mode": "演示样例",
+  "note": "题目字段按简报：knowledge_point / level / question / answer / explanation。答案写成数字或 A-D 字母，前端据此决定用输入框还是选项按钮。",
+  "banks": {
+    "矩阵初等行变换对行列式的影响": [
+      {
+        "knowledge_point": "矩阵初等行变换对行列式的影响",
+        "question": "已知 det(A) = 4。交换 A 的第一行和第二行后，新矩阵的行列式是多少？",
+        "answer": "-4",
+        "explanation": "交换两行，行列式变号，4 的相反数是 -4。"
+      },
+      {
+        "knowledge_point": "矩阵初等行变换对行列式的影响",
+        "question": "下列哪种行变换一定不改变行列式的值？\nA. 交换两行\nB. 某一行乘 2\nC. 把某一行的 3 倍加到另一行\nD. 把某一行全部取负",
+        "answer": "C",
+        "explanation": "倍加变换不改变行列式；交换两行变号，某行乘 k 行列式乘 k。"
+      },
+      {
+        "knowledge_point": "矩阵初等行变换对行列式的影响",
+        "question": "已知 det(A) = 3，把 A 的第三行乘以 5 得到 B，则 det(B) = ？",
+        "answer": "15",
+        "explanation": "某一行乘常数 k，行列式整体乘 k，即 3 × 5 = 15。"
+      },
+      {
+        "knowledge_point": "矩阵初等行变换对行列式的影响",
+        "question": "已知 det(A) = 2，先将第一行与第三行交换，再将第二行乘以 3，最后行列式是多少？",
+        "answer": "-6",
+        "explanation": "交换两行乘 -1，第二行乘 3 再乘 3：2 × (-1) × 3 = -6。"
+      },
+      {
+        "knowledge_point": "矩阵初等行变换对行列式的影响",
+        "question": "det(A) = 5。将第二行减去第一行的 4 倍，新矩阵的行列式是多少？",
+        "answer": "5",
+        "explanation": "把一行的倍数加到另一行属于倍加变换，行列式不变。"
+      }
+    ],
+    "行列式按行展开": [
+      {
+        "knowledge_point": "行列式按行展开",
+        "question": "三阶行列式中，元素 a23 的代数余子式前的符号是正还是负？\nA. 正\nB. 负",
+        "answer": "B",
+        "explanation": "符号为 (-1)^(2+3) = -1，因此为负。"
+      },
+      {
+        "knowledge_point": "行列式按行展开",
+        "question": "某三阶行列式第一行为 2, 0, 0，其代数余子式分别为 1, 5, 7。按第一行展开的结果是多少？",
+        "answer": "2",
+        "explanation": "按第一行展开：2 × 1 + 0 × 5 + 0 × 7 = 2。"
+      }
+    ],
+    "逆矩阵与伴随矩阵": [
+      {
+        "knowledge_point": "逆矩阵与伴随矩阵",
+        "question": "已知 det(A) = 4，则 det(A⁻¹) 是多少？\nA. 4\nB. 1/4\nC. -4\nD. 不能确定",
+        "answer": "B",
+        "explanation": "det(A⁻¹) = 1 / det(A) = 1/4。"
+      },
+      {
+        "knowledge_point": "逆矩阵与伴随矩阵",
+        "question": "方阵 A 可逆的充分必要条件是 det(A) 满足什么条件？\nA. det(A) = 0\nB. det(A) ≠ 0\nC. det(A) > 0\nD. det(A) 为整数",
+        "answer": "B",
+        "explanation": "det(A) ≠ 0 时 A 可逆，这是可逆的充要条件。"
+      }
+    ]
+  },
+  "variants": {
+    "矩阵初等行变换对行列式的影响": [
+      {
+        "knowledge_point": "矩阵初等行变换对行列式的影响",
+        "level": "巩固",
+        "question": "已知 det(A) = 7。交换 A 的第二行和第四行后，行列式是多少？",
+        "answer": "-7",
+        "explanation": "一次行交换改变符号，7 变为 -7。"
+      },
+      {
+        "knowledge_point": "矩阵初等行变换对行列式的影响",
+        "level": "变式",
+        "question": "下列哪种操作会让行列式的值变为原来的 3 倍？\nA. 交换两行\nB. 把某一行乘以 3\nC. 把某行的 3 倍加到另一行\nD. 把两行互换后取负",
+        "answer": "B",
+        "explanation": "某行乘 3 时行列式整体乘 3；倍加与交换都不产生这个效果。"
+      },
+      {
+        "knowledge_point": "矩阵初等行变换对行列式的影响",
+        "level": "进阶",
+        "question": "det(A) = 2。先交换两行，再把其中一行乘以 3，最后把这一行的 2 倍加到另一行，最终行列式是多少？",
+        "answer": "-6",
+        "explanation": "三步分别乘 -1、乘 3、乘 1，故 2 × (-1) × 3 = -6。"
+      }
+    ]
+  }
+}

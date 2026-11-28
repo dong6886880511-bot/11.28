@@ -8,6 +8,7 @@
 (function () {
   const root = document.querySelector("[data-buddy-quiz]");
   if (!root) return;
+  root.classList.add("sb-ui");
 
   const SESSION_KEY = "buddy_quiz_session_v1";
   const ATTEMPT_KEY = "buddy_quiz_attempts_v1";

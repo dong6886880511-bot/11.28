@@ -1,0 +1,289 @@
+/* ============================================================
+ * 学习搭子 · 乙线面板样式（方格卡片布局）
+ * 仅作用于 home / quiz / focus 三个挂载容器（.sb-ui）
+ * 不覆盖甲的 style.css，也不影响其余页面
+ * ============================================================ */
+
+.sb-ui {
+  --sb-ink: #182d35;
+  --sb-muted: #5a7078;
+  --sb-line: #d5e3e5;
+  --sb-soft: #f2f8f8;
+  --sb-accent: #0b6b6f;
+  --sb-danger: #a4382f;
+  --sb-ok: #1f7a4d;
+  display: block;
+  color: var(--sb-ink);
+}
+
+/* ---------- 顶部信息条：三格 ---------- */
+.sb-ui .sb-countdown {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  background: #fff;
+  border: 1px solid var(--sb-line);
+  border-radius: 14px;
+}
+.sb-ui .sb-countdown-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sb-ui .sb-countdown-num {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--sb-accent);
+  padding: 8px 12px;
+  background: var(--sb-soft);
+  border-radius: 10px;
+}
+.sb-ui .sb-countdown-num small { font-size: .8rem; margin-left: 2px; }
+.sb-ui .sb-countdown-mid {
+  padding: 8px 12px;
+  border: 1px dashed var(--sb-line);
+  border-radius: 10px;
+  font-size: .9rem;
+  color: var(--sb-muted);
+}
+.sb-ui .sb-countdown-side {
+  text-align: right;
+  font-size: .86rem;
+  color: var(--sb-muted);
+}
+.sb-ui .sb-countdown-side span { color: var(--sb-ink); font-weight: 700; }
+
+/* ---------- 页头 ---------- */
+.sb-ui .sb-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.sb-ui .sb-title { margin: 0 0 4px; font-size: 1.16rem; }
+.sb-ui .sb-sub { margin: 0; font-size: .86rem; color: var(--sb-muted); }
+
+/* ---------- 方格骨架 ---------- */
+.sb-ui .sb-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.sb-ui .sb-stack { display: grid; gap: 16px; }
+
+.sb-ui .sb-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--sb-line);
+  border-radius: 14px;
+  min-width: 0;
+}
+.sb-ui .sb-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sb-ui .sb-card-head h3 { margin: 0; font-size: .98rem; }
+
+/* ---------- 任务：一格一项 ---------- */
+.sb-ui .sb-task-list { display: grid; gap: 10px; }
+.sb-ui .sb-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--sb-soft);
+  border: 1px solid var(--sb-line);
+  border-radius: 10px;
+}
+.sb-ui .sb-task.is-done {
+  background: #eef7f1;
+  border-color: #cbe4d6;
+  opacity: .92;
+}
+.sb-ui .sb-task.is-done .sb-task-name { text-decoration: line-through; color: var(--sb-muted); }
+/* 任务名是按钮，去掉全局按钮底色，按文字链接呈现 */
+.sb-ui .sb-task-name {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--sb-ink);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  text-underline-offset: 3px;
+}
+.sb-ui .sb-task-name:hover { color: var(--sb-accent); text-decoration: underline; }
+.sb-ui .sb-check {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sb-accent);
+  border: 1px solid var(--sb-line);
+  font-weight: 800;
+  line-height: 1;
+}
+.sb-ui .sb-task.is-done .sb-check { background: var(--sb-accent); color: #fff; border-color: var(--sb-accent); }
+.sb-ui .sb-task-title { font-weight: 650; }
+.sb-ui .sb-task-desc { font-size: .9rem; }
+
+/* ---------- 统计：方格数字 ---------- */
+.sb-ui .sb-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 10px;
+}
+.sb-ui .sb-stats > div {
+  padding: 10px;
+  background: var(--sb-soft);
+  border: 1px solid var(--sb-line);
+  border-radius: 10px;
+  text-align: center;
+}
+.sb-ui .sb-stat-num { font-size: 1.5rem; font-weight: 800; color: var(--sb-accent); line-height: 1.2; }
+.sb-ui .sb-unit { font-size: .78rem; font-weight: 600; color: var(--sb-muted); }
+
+/* ---------- 标签 ---------- */
+.sb-ui .sb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sb-ui .sb-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  font-size: .78rem;
+  border-radius: 999px;
+  background: var(--sb-soft);
+  border: 1px solid var(--sb-line);
+  color: var(--sb-muted);
+}
+.sb-ui .sb-chip-primary { background: #e6f3f3; border-color: #c2e0e0; color: var(--sb-accent); }
+.sb-ui .sb-chip-danger { background: #fdeeec; border-color: #f2cdc8; color: var(--sb-danger); }
+.sb-ui .sb-chip-ok { background: #eaf6ef; border-color: #c6e3d2; color: var(--sb-ok); }
+
+/* ---------- 按钮 ---------- */
+.sb-ui .sb-btn { border-radius: 9px; }
+.sb-ui .sb-btn-block { width: 100%; }
+.sb-ui .sb-btn-sm { padding: 4px 9px; font-size: .84rem; }
+.sb-ui .sb-btn-primary { background: var(--sb-accent); border-color: var(--sb-accent); color: #fff; }
+
+/* ---------- 提示与分隔 ---------- */
+.sb-ui .sb-hint { margin: 0; font-size: .82rem; color: var(--sb-muted); }
+.sb-ui .sb-muted { color: var(--sb-muted); font-size: .84rem; }
+.sb-ui .sb-divider { height: 1px; background: var(--sb-line); }
+.sb-ui .sb-empty {
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+  color: var(--sb-muted);
+  background: var(--sb-soft);
+  border: 1px dashed var(--sb-line);
+  border-radius: 10px;
+  font-size: .86rem;
+}
+
+/* ---------- 自测：题卡与选项方格 ---------- */
+.sb-ui .sb-quiz-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--sb-line);
+  border-radius: 12px;
+}
+.sb-ui .sb-quiz-card.is-correct { border-color: #bfe0cd; background: #f6fbf8; }
+.sb-ui .sb-quiz-card.is-wrong { border-color: #f0c9c4; background: #fdf7f6; }
+.sb-ui .sb-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.sb-ui .sb-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: var(--sb-soft);
+  border: 1px solid var(--sb-line);
+  border-radius: 10px;
+  color: var(--sb-ink);
+  text-align: left;
+}
+.sb-ui .sb-option.is-active { border-color: var(--sb-accent); background: #e6f3f3; }
+.sb-ui .sb-option-key {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #fff;
+  border: 1px solid var(--sb-line);
+  font-weight: 700;
+  font-size: .82rem;
+}
+.sb-ui .sb-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #9fb7ba;
+  border-radius: 9px;
+}
+.sb-ui .sb-quote {
+  padding: 8px 10px;
+  background: var(--sb-soft);
+  border-left: 3px solid #50a09b;
+  border-radius: 6px;
+  font-size: .84rem;
+}
+.sb-ui .sb-list { display: grid; gap: 8px; }
+.sb-ui .sb-row { display: flex; gap: 8px; align-items: center; }
+.sb-ui .sb-field { display: grid; gap: 4px; }
+
+/* ---------- 专注：计时方格 ---------- */
+.sb-ui .sb-timer-center { display: grid; place-items: center; gap: 8px; }
+.sb-ui .sb-timer-time { font-size: 2.6rem; font-weight: 800; letter-spacing: .04em; color: var(--sb-accent); }
+.sb-ui .sb-durations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 8px;
+}
+.sb-ui .sb-duration {
+  padding: 8px;
+  background: var(--sb-soft);
+  border: 1px solid var(--sb-line);
+  border-radius: 9px;
+  color: var(--sb-ink);
+}
+.sb-ui .sb-duration.is-active { background: var(--sb-accent); color: #fff; border-color: var(--sb-accent); }
+.sb-ui .sb-log { display: grid; gap: 6px; }
+.sb-ui .sb-log-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--sb-soft);
+  border: 1px solid var(--sb-line);
+  border-radius: 9px;
+  font-size: .86rem;
+}
+.sb-ui .sb-log-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sb-accent); }
+.sb-ui .sb-log-min { font-weight: 700; }
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 860px) {
+  .sb-ui .sb-countdown { grid-template-columns: 1fr; }
+  .sb-ui .sb-countdown-side { text-align: left; }
+  .sb-ui .sb-grid { grid-template-columns: 1fr; }
+  .sb-ui .sb-options { grid-template-columns: 1fr; }
+}

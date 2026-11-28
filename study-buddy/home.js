@@ -9,6 +9,7 @@
 (function () {
   const root = document.querySelector("[data-buddy-home]");
   if (!root) return;
+  root.classList.add("sb-ui");
 
   const CN_DAY = 24 * 60 * 60 * 1000;
 

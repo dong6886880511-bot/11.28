@@ -7,6 +7,7 @@
 (function () {
   const root = document.querySelector("[data-buddy-focus]");
   if (!root) return;
+  root.classList.add("sb-ui");
 
   const RUNTIME_KEY = "buddy_focus_runtime_v1";
   const DURATIONS = [10, 25, 45];
@@ -90,7 +91,7 @@
           <div class="sb-timer">
             <svg width="236" height="236" viewBox="0 0 236 236" fill="none">
               <circle cx="118" cy="118" r="${RADIUS}" stroke="#eef1f8" stroke-width="14"></circle>
-              <circle data-ring cx="118" cy="118" r="${RADIUS}" stroke="#4f63e0" stroke-width="14"
+              <circle data-ring cx="118" cy="118" r="${RADIUS}" stroke="#0b6b6f" stroke-width="14"
                       stroke-linecap="round" stroke-dasharray="${CIRC.toFixed(2)}" stroke-dashoffset="0"></circle>
             </svg>
             <div class="sb-timer-center">

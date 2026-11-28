@@ -120,6 +120,17 @@
     demoDate: DEMO_DATE,
   };
 
+  // 加载乙线面板样式（方格卡片布局），路径相对 app-state.js 解析
+  (function ensureBuddyUI() {
+    if (document.getElementById("buddy-ui-css")) return;
+    const own = [...document.scripts].find((s) => /app-state\.js/.test(s.src));
+    const link = document.createElement("link");
+    link.id = "buddy-ui-css";
+    link.rel = "stylesheet";
+    link.href = own ? new URL("buddy-ui.css", own.src).href : "buddy-ui.css";
+    document.head.append(link);
+  })();
+
   // 接收甲线排程：沿用现有 tasks/exam 字段，保留本机已勾选的完成状态
   document.addEventListener("buddy:alpha-plan", (event) => {
     const detail = event.detail || {};

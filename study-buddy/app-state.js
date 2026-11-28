@@ -119,4 +119,50 @@
     },
     demoDate: DEMO_DATE,
   };
+
+  // 接收甲线排程：沿用现有 tasks/exam 字段，保留本机已勾选的完成状态
+  document.addEventListener("buddy:alpha-plan", (event) => {
+    const detail = event.detail || {};
+    if (!Array.isArray(detail.tasks)) return;
+    global.AppState.update((draft) => {
+      // 甲线页面初始化时会带着空排程广播一次，不覆盖已有任务
+      if (detail.tasks.length === 0 && (draft.tasks || []).length > 0) return;
+      const doneMap = new Map();
+      (draft.tasks || []).forEach((day) => {
+        (day.items || []).forEach((item) => {
+          doneMap.set(day.date + "|" + item.knowledge_point, !!item.done);
+        });
+      });
+      draft.tasks = detail.tasks.map((day) => ({
+        date: day.date,
+        items: (day.items || []).map((item) => ({
+          knowledge_point: item.knowledge_point,
+          task: item.task,
+          // 本机已勾选的不被再次同步覆盖
+          done: doneMap.get(day.date + "|" + item.knowledge_point) || !!item.done,
+        })),
+      }));
+      if (detail.exam && detail.exam.date) {
+        draft.exam = {
+          subject: detail.exam.subject || draft.exam.subject,
+          date: detail.exam.date,
+        };
+      }
+    });
+  });
+
+  // 接收甲线提纲：写入 points，供自测与错题卡读取出处
+  document.addEventListener("buddy:alpha-points", (event) => {
+    const list = event.detail && event.detail.knowledge_points;
+    if (!Array.isArray(list)) return;
+    global.AppState.update((draft) => {
+      // 同理：甲线初始化时会广播空提纲，不覆盖已同步的内容
+      if (list.length === 0 && (draft.points || []).length > 0) return;
+      draft.points = list.map((p) => {
+        const item = { name: p.name, points: [...(p.points || [])] };
+        if (p.source) item.source = { ...p.source };
+        return item;
+      });
+    });
+  });
 })(window);

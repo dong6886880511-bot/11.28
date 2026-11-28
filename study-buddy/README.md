@@ -12,7 +12,9 @@
 pwsh -NoProfile -File ./study-buddy/Start-OpenNotebook.ps1
 ```
 
-首次启动安装锁定的 Python 和前端依赖。更新依赖后加 `-Install`。使用便携工具时，通过 `-UvPath`、`-NodePath`、`-SurrealPath` 提供各自的可执行文件路径。等待终端显示网站地址，打开浏览器。保留该终端用于查看日志，按 Ctrl+C 停止这次启动的服务。
+首次启动安装锁定的 Python 和前端依赖。更新依赖后加 `-Install`。使用便携工具时，通过 `-UvPath`、`-NodePath`、`-SurrealPath` 提供各自的可执行文件路径。等待终端显示网站地址，打开浏览器。启动器会显示服务日志目录，按 Ctrl+C 停止这次启动的服务。
+
+如果 Windows 应用控制策略拦截 uv 下载的 Python，可使用 [Python 官方 Windows 3.12 安装包](https://www.python.org/downloads/release/python-31210/) 并通过 `-PythonPath` 提供其 `python.exe` 的绝对路径。
 
 | 地址 | 用途 |
 | --- | --- |

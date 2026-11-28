@@ -4,6 +4,7 @@ param(
     [string]$UvPath = 'uv',
     [string]$NodePath = 'node',
     [string]$SurrealPath = 'surreal',
+    [string]$PythonPath,
     [string]$DataDirectory = (Join-Path $env:LOCALAPPDATA 'StudyBuddyNative\11.28-data'),
     [switch]$Install
 )
@@ -22,13 +23,11 @@ function Resolve-Executable([string]$Name) {
 function Start-ServiceProcess {
     param([string]$Name, [string]$Executable, [string[]]$Arguments, [string]$Directory)
 
-    # Each argument is passed separately so paths containing spaces work.
-    $settings = [Diagnostics.ProcessStartInfo]::new($Executable)
-    $settings.WorkingDirectory = $Directory
-    $settings.UseShellExecute = $false
-    $settings.CreateNoWindow = $true
-    foreach ($argument in $Arguments) { $settings.ArgumentList.Add($argument) }
-    $process = [Diagnostics.Process]::Start($settings)
+    # Start-Process joins its argument list. Quote Windows paths and other arguments containing spaces.
+    $commandLine = ($Arguments | ForEach-Object { '"' + $_ + '"' }) -join ' '
+    $process = Start-Process -FilePath $Executable -ArgumentList $commandLine -WorkingDirectory $Directory `
+        -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDirectory "$Name.out.log") `
+        -RedirectStandardError (Join-Path $logDirectory "$Name.err.log")
     $children.Add($process)
     Write-Host "Started $Name (PID $($process.Id))."
     return $process
@@ -37,7 +36,7 @@ function Start-ServiceProcess {
 function Wait-Http([string]$Url, [Diagnostics.Process]$Process, [int]$Seconds) {
     $timer = [Diagnostics.Stopwatch]::StartNew()
     do {
-        if ($Process.HasExited) { throw "Process $($Process.Id) exited with code $($Process.ExitCode) before $Url was ready." }
+        if ($Process.HasExited) { throw "Process $($Process.Id) exited with code $($Process.ExitCode) before $Url was ready. See $logDirectory." }
         try {
             $response = Invoke-WebRequest -Uri $Url -TimeoutSec 3 -NoProxy -SkipHttpErrorCheck
             if ($response.StatusCode -ge 200 -and $response.StatusCode -lt 300) { return }
@@ -48,12 +47,13 @@ function Wait-Http([string]$Url, [Diagnostics.Process]$Process, [int]$Seconds) {
         }
         Start-Sleep -Milliseconds 400
     } while ($timer.Elapsed.TotalSeconds -lt $Seconds)
-    throw "Timed out waiting for $Url. See the process output above."
+    throw "Timed out waiting for $Url. See $logDirectory."
 }
 
 $uv = Resolve-Executable $UvPath
 $node = Resolve-Executable $NodePath
 $surreal = Resolve-Executable $SurrealPath
+if ($PythonPath) { $env:UV_PYTHON = Resolve-Executable $PythonPath }
 $nodeDirectory = Split-Path -Parent $node
 $env:PATH = $nodeDirectory + [IO.Path]::PathSeparator + $env:PATH
 
@@ -66,6 +66,7 @@ foreach ($port in 8000, 5055, 8502) {
 
 $nativeData = [IO.Directory]::CreateDirectory($DataDirectory).FullName
 $runtimeEnv = Join-Path $nativeData 'open-notebook.env'
+$logDirectory = [IO.Directory]::CreateDirectory((Join-Path $nativeData 'logs')).FullName
 if (-not (Test-Path -LiteralPath $runtimeEnv)) {
     $encryptionKey = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
     $settings = @(
@@ -111,7 +112,8 @@ try {
     Wait-Http 'http://127.0.0.1:8000/health' $db 45
 
     $env:PYTHONPATH = $root
-    $runOptions = @('run', '--no-sync', '--env-file', $runtimeEnv)
+    # Forward slashes keep uv from treating backslashes in the env-file path as escapes.
+    $runOptions = @('run', '--no-sync', '--env-file', $runtimeEnv.Replace('\', '/'))
     $api = Start-ServiceProcess 'API' $uv ($runOptions + @('python', 'run_api.py')) $root
     Wait-Http 'http://127.0.0.1:5055/health' $api 90
 
@@ -123,6 +125,7 @@ try {
 
     Write-Host 'Open Notebook: http://127.0.0.1:8502/'
     Write-Host 'API docs: http://127.0.0.1:5055/docs'
+    Write-Host "Service logs: $logDirectory"
     Write-Host 'Press Ctrl+C to stop the services started by this script.'
     while ($true) {
         Start-Sleep -Seconds 2

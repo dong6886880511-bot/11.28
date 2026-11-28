@@ -85,18 +85,24 @@ if (-not (Test-Path -LiteralPath $runtimeEnv)) {
 
 Push-Location -LiteralPath $root
 try {
-    if ($Install -or -not (Test-Path -LiteralPath (Join-Path $root '.venv\Scripts\python.exe'))) {
-        & $uv sync --locked --no-dev
-        if ($LASTEXITCODE -ne 0) { throw 'Installing the Python dependencies failed.' }
-    }
+    # uv checks the lock and repairs an interrupted install; an existing python.exe alone is insufficient.
+    & $uv sync --locked --no-dev
+    if ($LASTEXITCODE -ne 0) { throw 'Installing the Python dependencies failed.' }
 
     $next = Join-Path $frontend 'node_modules\next\dist\bin\next'
-    if ($Install -or -not (Test-Path -LiteralPath $next)) {
+    $installStamp = Join-Path $frontend 'node_modules\.study-buddy-install'
+    $lockHash = (Get-FileHash -LiteralPath (Join-Path $frontend 'package-lock.json')).Hash
+    $nodeVersion = & $node --version
+    if ($LASTEXITCODE -ne 0) { throw 'Node.js could not start.' }
+    $expectedStamp = "$lockHash $nodeVersion"
+    $actualStamp = if (Test-Path -LiteralPath $installStamp) { [IO.File]::ReadAllText($installStamp) }
+    if ($Install -or $actualStamp -ne $expectedStamp -or -not (Test-Path -LiteralPath $next)) {
         $npm = Resolve-Executable 'npm.cmd'
         Push-Location -LiteralPath $frontend
         try {
             & $npm ci --no-audit --no-fund
             if ($LASTEXITCODE -ne 0) { throw 'Installing the frontend dependencies failed.' }
+            [IO.File]::WriteAllText($installStamp, $expectedStamp)
         } finally { Pop-Location }
     }
 

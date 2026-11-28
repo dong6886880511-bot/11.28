@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习搭子 · 自检</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="preview.css">
+<style>
+  .st-panel {
+    position: fixed; right: 16px; bottom: 16px; z-index: 90;
+    width: 420px; max-height: 66vh; overflow: auto; padding: 14px 16px;
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(20, 28, 45, .18); font-size: 12.5px;
+  }
+  .st-panel h4 { margin: 0 0 8px; font-size: 14px; }
+  .st-item { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
+  .st-ok { color: var(--ok); font-weight: 700; }
+  .st-fail { color: var(--danger); font-weight: 700; }
+  .st-detail { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="pv-top">
+  <div class="pv-brand"><span>学</span> AI 学习搭子</div>
+  <nav class="pv-nav">
+    <button class="is-active" data-page="home">首页</button>
+    <button data-page="quiz">自测</button>
+    <button data-page="focus">专注</button>
+  </nav>
+  <div class="pv-meta">
+    <span class="sb-chip sb-chip-primary">演示日期 2026-12-01</span>
+    <span class="sb-chip">数据：演示样例</span>
+    <button class="sb-btn sb-btn-sm" data-reset>重置演示数据</button>
+  </div>
+</header>
+
+<main class="pv-wrap">
+  <div class="pv-note">
+    <b>自检页：</b>自动点真实按钮走一遍「答错 → 回流 → 举一反三 3/3 → 已攻克」和「专注暂停/切页/刷新」链路，结果见右下角面板。
+  </div>
+  <section class="pv-page is-active" data-page-panel="home"><div data-buddy-home></div></section>
+  <section class="pv-page" data-page-panel="quiz"><div data-buddy-quiz></div></section>
+  <section class="pv-page" data-page-panel="focus"><div data-buddy-focus></div></section>
+</main>
+
+<div class="st-panel" id="st-panel">
+  <h4>自检结果</h4>
+  <div id="st-list">运行中…</div>
+</div>
+
+<script src="../app-state.js"></script>
+<script src="../home.js"></script>
+<script src="../quiz.js"></script>
+<script src="../focus.js"></script>
+<script src="preview-boot.js"></script>
+<script src="selftest.js"></script>
+
+</body>
+</html>
+
